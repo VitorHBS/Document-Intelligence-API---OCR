@@ -57,3 +57,14 @@ Formato: contexto, decisão, alternativas e consequências. Decisões novas entr
 - **Decisão:** `"type": "module"`, `module` e `moduleResolution` em `nodenext`, imports relativos com extensão `.js`.
 - **Alternativa:** CommonJS (menos atrito, mas fora da direção do ecossistema).
 - **Consequências:** o `tsc` gera `dist` que o Node carrega em ESM (verificado na imagem `runtime`); `require` não existe, e a ordem dos imports importa para carregar o `.env`.
+
+## ADR-012: Extração direta de texto de PDF com pdf-parse
+- **Status:** aceita
+- **Contexto:** PDFs já são aceitos no upload, mas ainda não são processados. PDFs com camada textual devem ser extraídos sem executar OCR e com texto preservado por página.
+- **Decisão:** usar `pdf-parse` v2 atrás da interface `PdfProcessor`. O processador recebe um `Buffer` e retorna `pageCount` e uma lista de páginas numeradas com o texto extraído. A implementação deve sempre liberar os recursos do parser, inclusive quando a extração falhar.
+- **Alternativas:**
+  - `pdfjs-dist`: API de baixo nível e maior controle, mas exige implementar diretamente o carregamento e a extração por página.
+  - `unpdf`: API de extração conveniente, com foco também em ambientes serverless; não oferece vantagem necessária para o fluxo atual.
+- **Requisitos:** usar a camada de texto existente; incluir uma entrada por página, inclusive quando não houver texto naquela página; identificar o método como `pdf-text`; manter os formatos de resposta atuais; não persistir nem registrar o conteúdo; não acionar OCR nesta tarefa.
+- **Critérios de aceitação:** PDFs textuais de uma ou várias páginas retornam texto e numeração corretos; páginas sem texto mantêm sua posição; JSON e texto puro continuam funcionando; o fluxo OCR de imagens permanece inalterado; `npm run build` passa.
+- **Consequências:** PDFs escaneados não recebem OCR nesta tarefa; detecção e fallback são tratados em T07/T08. O limite de 20 páginas já está documentado e o tratamento padronizado de limite e erros fica em T09.

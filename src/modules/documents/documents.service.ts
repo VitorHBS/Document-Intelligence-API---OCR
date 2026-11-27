@@ -1,6 +1,7 @@
 import { test } from "node:test";
 import { InvalidFileTypeError } from "../../shared/erros/invalid-file-type.error.js";
 import type { OcrService } from "../ocr/ocr.service.js";
+import type { PdfProcessor } from "../pdf/pdf.processor.js";
 
 type DocumentInput = {
     file: Buffer,
@@ -9,7 +10,7 @@ type DocumentInput = {
 
 type ExtractionResult = {
     pages: { number: number; text: string }[]
-    metadata: { pageCount: number; method: string; processingTimeMs: number }
+    metadata: { pageCount: number; method: 'ocr' | 'text-layer'; processingTimeMs: number }
 }
 
 const allowedMimeTypes = [
@@ -20,14 +21,28 @@ const allowedMimeTypes = [
 
 
 export class DocumentService {
-    constructor(private service: OcrService) {
+    constructor(
+        private service: OcrService,
+        private pdfProcessor: PdfProcessor
+    ) {
 
     }
 
     async execute({ file, mimetype }: DocumentInput): Promise<ExtractionResult> {
 
         if (mimetype === "application/pdf") {
-            throw new Error('Tipo do arquivo ainda não suportado!')
+            const start = Date.now()
+            const extraction = await this.pdfProcessor.extractText(file)
+            const pages = extraction.pages
+
+            return {
+                pages,
+                metadata: {
+                    pageCount: pages.length,
+                    method: 'text-layer',
+                    processingTimeMs: Date.now() - start
+                }
+            }
         }
 
         if (allowedMimeTypes.includes(mimetype)) {

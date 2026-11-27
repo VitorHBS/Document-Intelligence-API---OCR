@@ -14,7 +14,7 @@ Legenda de status: `[ ]` pendente, `[~]` em andamento, `[x]` concluída.
 - [x] T05 Endpoint `POST /documents/extract` para imagens, com `?format=text|json`
 
 ## Fase 2: PDF
-- [ ] T06 Extração direta de PDF com camada de texto
+- [x] T06 Extração direta de PDF com camada de texto (`pdf-parse`)
 - [ ] T07 Detecção: o PDF tem texto ou é escaneado?
 - [ ] T08 PDF escaneado: páginas → imagens (poppler) → OCR
 - [ ] T09 Limite de 20 páginas e tratamento de erros (PDF corrompido, vazio)
