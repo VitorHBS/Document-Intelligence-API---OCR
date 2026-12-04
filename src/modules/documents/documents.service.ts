@@ -1,4 +1,3 @@
-import { test } from "node:test";
 import { InvalidFileTypeError } from "../../shared/erros/invalid-file-type.error.js";
 import type { OcrService } from "../ocr/ocr.service.js";
 import type { PdfProcessor } from "../pdf/pdf.processor.js";

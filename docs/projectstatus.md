@@ -1,19 +1,19 @@
-**Última atualização:** 2026-11-27
+**Última atualização:** 2026-12-04
 
 ## Estado atual
-- Fase 1 concluída (T03–T05); Fase 2 em andamento
+- Fase 1 concluída (T03–T05); T06 permanece em andamento
 - Repositório criado, com remoto (origin/main)
 - Arquivos já criados, ainda não revisados: upload.middleware, documents (controller, routers, service), módulo ocr (engine, service)
 
 ## Tarefa atual
-**T07:** Detecção: o PDF tem texto ou é escaneado?
+**T06:** Extração direta de PDF com camada de texto
 
 ## Concluído
 - Planejamento e ADR-001 a ADR-010 (exceto ADR-006)
 - T01 e T02 (imagem final testada com `docker run`, compose com db healthy e volume persistente)
 - T3 upload com multer e tratamento de error
 - T05 endpoint `POST /documents/extract` com resposta `text` ou `json` para imagens
-- T06 extração direta de texto por página com `pdf-parse`; ADR-012 registrado
+- ADR-012 registrado para extração direta por camada de texto
 
 ## Pendências e decisões em aberto
 - ADR-006: JWT ou sessão (decidir na T11)
@@ -42,4 +42,4 @@
 - A confusão entre objeto e lista (`pages`) apareceu em três tentativas seguidas.
 
 ## Próximo passo
-Iniciar a T07: detectar se o PDF tem camada de texto ou é escaneado.
+Concluir e validar a T06 antes de iniciar a T07.
