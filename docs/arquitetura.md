@@ -42,6 +42,7 @@ src/
   modules/
     auth/
     documents/
+    pdf/            interface PdfProcessor e implementação pdf-parse
   shared/          erros, middlewares, config
   app.ts           monta o Express (sem listen)
   server.ts        sobe o servidor
@@ -53,7 +54,7 @@ docker-compose.yml
 
 ## Stack
 
-Node.js, TypeScript, Express, Prisma, PostgreSQL, tesseract.js, poppler-utils, Zod, Vitest, Docker.
+Node.js, TypeScript, Express, Prisma, PostgreSQL, pdf-parse, tesseract.js, poppler-utils, Zod, Vitest, Docker.
 
 ## Limites do MVP
 
